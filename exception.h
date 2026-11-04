@@ -3,8 +3,9 @@
 #include <exception>
 #include <string>
 
-namespace dechamps_cpputil {
+namespace dechamps_cpputil
+{
 
-	std::string GetNestedExceptionMessage(const std::exception& exception);
+    [[nodiscard]] std::string GetNestedExceptionMessage(const std::exception& exception);
 
 }
