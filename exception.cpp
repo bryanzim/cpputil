@@ -33,7 +33,7 @@ namespace dechamps_cpputil
 
     std::string GetNestedExceptionMessage(const std::exception& exception)
     {
-        std::stringstream stringstream;
+        std::stringstream stringstream{};
         AppendException(stringstream, exception);
         return stringstream.str();
     }

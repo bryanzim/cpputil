@@ -2,10 +2,12 @@
 
 #include "find.h"
 
+#include <initializer_list>
 #include <ostream>
 #include <sstream>
 #include <string>
 #include <string_view>
+#include <utility>
 #include <vector>
 
 namespace dechamps_cpputil
@@ -14,19 +16,25 @@ namespace dechamps_cpputil
     struct DefaultRender
     {
         template <typename T>
-        auto operator()(T&& val) { return std::forward<T>(val); }
+        [[nodiscard]] constexpr auto operator()(T&& val) const
+        {
+            return std::forward<T>(val);
+        }
     };
 
     struct CharAsNumber
     {
         template <typename T>
-        auto operator()(T&& value) { return +std::forward<T>(value); }
+        [[nodiscard]] constexpr auto operator()(T&& value) const
+        {
+            return +std::forward<T>(value);
+        }
     };
 
     template <typename Items, typename Render = DefaultRender>
-    void JoinStream(const Items& items, std::string_view delimiter, std::ostream& result, Render render = Render())
+    void JoinStream(const Items& items, std::string_view delimiter, std::ostream& result, Render render = Render{})
     {
-        auto it = std::begin(items);
+        auto it{ std::begin(items) };
         if (it == std::end(items))
         {
             return;
@@ -42,19 +50,19 @@ namespace dechamps_cpputil
         }
     }
     template <typename Items, typename Render = DefaultRender>
-    [[nodiscard]] std::string Join(const Items& items, std::string_view delimiter, Render render = Render())
+    [[nodiscard]] std::string Join(const Items& items, std::string_view delimiter, Render render = Render{})
     {
-        std::stringstream result;
+        std::stringstream result{};
         JoinStream(items, delimiter, result, render);
         return result.str();
     }
 
     template <typename Enum, typename Render = DefaultRender>
-    [[nodiscard]] std::string EnumToString(Enum value, std::initializer_list<std::pair<Enum, std::string_view>> enumStrings, Render renderValue = Render())
+    [[nodiscard]] std::string EnumToString(const Enum value, std::initializer_list<std::pair<Enum, std::string_view>> enumStrings, Render renderValue = Render{})
     {
-        std::stringstream result;
+        std::stringstream result{};
         result << renderValue(value);
-        const auto string = Find(value, enumStrings);
+        const auto string{ Find(value, enumStrings) };
         if (string)
         {
             result << " [" << *string << "]";
@@ -63,10 +71,10 @@ namespace dechamps_cpputil
     }
 
     template <typename Bitfield>
-    [[nodiscard]] std::string BitfieldToString(Bitfield bitfield, std::initializer_list<std::pair<Bitfield, std::string_view>> bitStrings)
+    [[nodiscard]] std::string BitfieldToString(const Bitfield bitfield, std::initializer_list<std::pair<Bitfield, std::string_view>> bitStrings)
     {
-        std::vector<std::string_view> bits;
-        std::stringstream result;
+        std::vector<std::string_view> bits{};
+        std::stringstream result{};
         result << bitfield;
         for (const auto& bitString : bitStrings)
         {

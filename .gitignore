@@ -1,3 +1,6 @@
 # Visual Studio 2017 files
 .vs/
 CMakeSettings.json
+out/
+/build/
+CMakeUserPresets.json

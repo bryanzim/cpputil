@@ -7,7 +7,7 @@ namespace dechamps_cpputil
 {
 
     template <typename Key, typename KeyValues>
-    [[nodiscard]] auto Find(const Key& key, const KeyValues& keyValues) -> std::optional<decltype(std::begin(keyValues)->second)>
+    [[nodiscard]] constexpr auto Find(const Key& key, const KeyValues& keyValues) -> std::optional<decltype(std::begin(keyValues)->second)>
     {
         for (const auto& keyValue : keyValues)
         {

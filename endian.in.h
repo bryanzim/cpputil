@@ -21,7 +21,7 @@ namespace dechamps_cpputil
     constexpr Endianness endianness{ Endianness::BIG };
 #endif
 
-    [[nodiscard]] inline Endianness OppositeEndianness(Endianness originalEndianness) noexcept
+    [[nodiscard]] constexpr Endianness OppositeEndianness(const Endianness originalEndianness) noexcept
     {
         switch (originalEndianness)
         {
